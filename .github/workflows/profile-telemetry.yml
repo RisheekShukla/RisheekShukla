@@ -22,7 +22,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-
+        with:
+          fetch-depth: 0
       - name: Generate profile graphics
         run: |
           python3 <<'PY'
@@ -393,14 +394,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
+      
           git add assets/profile-banner.svg
           git add assets/profile-telemetry.svg
           git add assets/engineering-loop.svg
-
+      
           if git diff --cached --quiet; then
             echo "No changes."
           else
             git commit -m "chore: synchronize profile graphics"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
