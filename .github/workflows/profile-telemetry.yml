@@ -1,0 +1,277 @@
+
+name: Profile System Telemetry
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+    paths:
+      - ".github/workflows/profile-telemetry.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-telemetry
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate telemetry
+        run: |
+          python3 <<'PY'
+          import collections
+          import datetime as dt
+          import html
+          import json
+          import math
+          import os
+          import pathlib
+          import urllib.request
+
+          owner = os.environ["GITHUB_REPOSITORY_OWNER"]
+          now = dt.datetime.now(dt.timezone.utc)
+
+          def api(path):
+              request = urllib.request.Request(
+                  "https://api.github.com" + path,
+                  headers={
+                      "Accept": "application/vnd.github+json",
+                      "User-Agent": "github-profile-telemetry"
+                  }
+              )
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  return json.load(response)
+
+          def stamp(value):
+              return dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+          def clipped(value, limit):
+              value = str(value)
+              return value if len(value) <= limit else value[:limit-1] + "…"
+
+          repos = api(
+              f"/users/{owner}/repos?type=owner"
+              "&sort=pushed&direction=desc&per_page=100"
+          )
+          events = api(f"/users/{owner}/events/public?per_page=100")
+
+          repos = [
+              r for r in repos
+              if not r["fork"]
+              and r["name"].lower() != owner.lower()
+          ]
+          repos.sort(
+              key=lambda r: r["pushed_at"] or "",
+              reverse=True
+          )
+
+          events = [
+              e for e in events
+              if e["repo"]["name"].lower()
+              != f"{owner}/{owner}".lower()
+          ]
+          events.sort(
+              key=lambda e: e["created_at"],
+              reverse=True
+          )
+
+          languages = collections.Counter(
+              r["language"] for r in repos if r["language"]
+          )
+
+          latest = (
+              events[0]["created_at"][:10]
+              if events else "No recent events"
+          )
+
+          main_language = (
+              languages.most_common(1)[0][0]
+              if languages else "N/A"
+          )
+
+          labels = {
+              "PushEvent": "PUSH",
+              "PullRequestEvent": "PULL REQUEST",
+              "IssuesEvent": "ISSUE",
+              "IssueCommentEvent": "COMMENT",
+              "CreateEvent": "CREATE",
+              "ReleaseEvent": "RELEASE",
+              "WatchEvent": "STAR",
+              "ForkEvent": "FORK"
+          }
+
+          s = [
+              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620">',
+              '<rect x="1" y="1" width="898" height="618" rx="14" fill="#0d1117" stroke="#30363d"/>',
+              '<path d="M1 50H899M1 188H899M1 398H899" stroke="#30363d"/>',
+              '<circle cx="28" cy="25" r="5" fill="#ff465b"/>'
+          ]
+
+          def text(x, y, value, size=16,
+                   color="#c9d1d9", weight="normal",
+                   anchor="start"):
+              s.append(
+                  f'<text x="{x}" y="{y}" fill="{color}" '
+                  f'font-family="monospace" font-size="{size}" '
+                  f'font-weight="{weight}" text-anchor="{anchor}">'
+                  f'{html.escape(str(value))}</text>'
+              )
+
+          text(45, 30, "SYSTEM TELEMETRY", 18, "#ff465b", "bold")
+          text(
+              874, 30,
+              now.strftime("SYNC %Y-%m-%d UTC"),
+              12, "#8b949e", anchor="end"
+          )
+
+          # System diagnostic cards
+          for x, title, value in [
+              (24, "PUBLIC PROJECTS INDEXED", str(len(repos))),
+              (313, "TOP REPO LANGUAGE", main_language),
+              (602, "LAST PUBLIC EVENT", latest)
+          ]:
+              s.append(
+                  f'<rect x="{x}" y="72" width="274" height="94" '
+                  'rx="7" fill="#161b22" stroke="#30363d"/>'
+              )
+              text(x+14, 99, title, 12, "#8b949e")
+              text(
+                  x+14, 140, clipped(value, 18),
+                  23, "#f0f6fc", "bold"
+              )
+
+          # Repository radar
+          text(
+              24, 218, "REPOSITORY RADAR",
+              15, "#ff465b", "bold"
+          )
+          text(
+              875, 218,
+              "NEARER CENTER = MORE RECENT PUSH",
+              11, "#8b949e", anchor="end"
+          )
+
+          cx, cy = 235, 307
+
+          for r in [22, 44, 66, 88]:
+              s.append(
+                  f'<circle cx="{cx}" cy="{cy}" r="{r}" '
+                  'stroke="#30363d" fill="none"/>'
+              )
+
+          s.append(
+              f'<path d="M{cx-95} {cy}H{cx+95}'
+              f'M{cx} {cy-90}V{cy+90}" '
+              'stroke="#30363d" stroke-dasharray="4 5"/>'
+          )
+
+          for i, repo in enumerate(repos[:6]):
+              age = (
+                  max(0, (now - stamp(repo["pushed_at"])).days)
+                  if repo["pushed_at"] else 365
+              )
+
+              radius = 20 + 68 * math.sqrt(min(age, 365) / 365)
+              angle = 2 * math.pi * i / 6 - math.pi / 2
+
+              x = round(cx + radius * math.cos(angle), 1)
+              y = round(cy + radius * math.sin(angle), 1)
+
+              s.append(
+                  f'<circle cx="{x}" cy="{y}" r="10" '
+                  'fill="#ff465b" stroke="#0d1117" stroke-width="2"/>'
+              )
+
+              text(
+                  x, y+4, i+1, 12,
+                  "#ffffff", "bold", "middle"
+              )
+
+              row = 246 + i * 24
+
+              text(395, row, i+1, 13, "#ff465b", "bold")
+              text(418, row, clipped(repo["name"], 39), 13)
+              text(
+                  875, row,
+                  repo["pushed_at"][:10]
+                  if repo["pushed_at"] else "Unknown",
+                  12, "#8b949e", anchor="end"
+              )
+
+          if not repos:
+              text(
+                  395, 284, "No eligible public repositories",
+                  14, "#8b949e"
+              )
+
+          # Recent public activity
+          text(
+              24, 429, "RECENT PUBLIC ACTIVITY",
+              15, "#ff465b", "bold"
+          )
+
+          for i, event in enumerate(events[:5]):
+              y = 459 + i * 27
+
+              kind = labels.get(
+                  event["type"],
+                  event["type"].replace("Event", "").upper()
+              )
+
+              text(
+                  24, y, event["created_at"][:10],
+                  12, "#8b949e"
+              )
+              text(
+                  140, y, clipped(kind, 19),
+                  13, "#ff465b"
+              )
+              text(
+                  325, y,
+                  clipped(event["repo"]["name"], 61),
+                  13
+              )
+
+          if not events:
+              text(
+                  24, 470,
+                  "No recent public activity returned by GitHub.",
+                  14, "#8b949e"
+              )
+
+          text(
+              24, 602,
+              "PUBLIC REPOS ONLY / PROFILE REPO EXCLUDED / DAILY SNAPSHOT",
+              11, "#8b949e"
+          )
+
+          s.append("</svg>")
+
+          output = pathlib.Path("assets/profile-telemetry.svg")
+          output.parent.mkdir(parents=True, exist_ok=True)
+          output.write_text("\n".join(s), encoding="utf-8")
+
+          print("System telemetry generated successfully.")
+          PY
+
+      - name: Commit telemetry
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add assets/profile-telemetry.svg
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: synchronize system telemetry"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
