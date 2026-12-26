@@ -8,7 +8,7 @@
 <a href="https://portfolio-risheek.vercel.app/">Portfolio</a> ·
 <a href="https://linkedin.com/in/risheek-shukla-50938a247">LinkedIn</a> ·
 <a href="https://portfolio-risheek.vercel.app/resume.pdf">Resume</a> ·
-<a href="mailto:14tambit@gmail.com">Contact</a>
+<a href="mailto:iamrisheek@gmail.com">Contact</a>
 
 </div>
 
