@@ -1,25 +1,186 @@
-[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Times+New+Roman&weight=100&size=28&duration=2992&pause=500&color=F7519D&multiline=true&repeat=false&width=660&height=150&lines=Hey+there%2C+I'm+Risheek+Shukla+%F0%9F%91%8B;Full+Stack+Developer+with+a+passion+for+backend+systems+%E2%9A%A1;Currently+diving+deep+into+AI+%26+intelligent+workflows+%F0%9F%A4%96;Driven+by+curiosity%2C+powered+by+code+%F0%9F%9A%80)](https://git.io/typing-svg)
 
-# 💫 About Me:
-🔭 I’m currently working on AI-powered Backend Applications & Scalable Systems<br><br>🌱 I’m currently learning Spring Boot, Microservices, Kafka, Redis, GenAI Integrations, RAG Architectures<br><br>👯 I’m looking to collaborate on Backend Engineering Projects using Java/Spring Boot<br><br>🤝 I’m looking for help with Distributed Systems & System Design<br><br>👨‍💻 All of my projects are available at https://portfolio-risheek.vercel.app/<br><br>💬 Ask me about Java, Spring Boot, REST APIs, Backend Architecture, Redis, LLM Integrations<br><br>📫 How to reach me 14tambit@gmail.com<br><br>📄 Know about my experiences https://portfolio-risheek.vercel.app/resume.pdf<br><br>⚡ Fun fact I enjoy solving complex backend problems more than building UIs.<br><br>
+<div align="center">
 
+<img src="https://github.com/RisheekShukla.png?size=200" width="140" alt="Risheek Shukla"/>
 
-## 🌐 Socials:
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/risheek-shukla-50938a247) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:14tambit@gmail.com) 
+# RISHEEK SHUKLA
 
-# 💻 Tech Stack:
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![Solidity](https://img.shields.io/badge/Solidity-%23363636.svg?style=for-the-badge&logo=solidity&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white) ![Azure](https://img.shields.io/badge/azure-%230072C6.svg?style=for-the-badge&logo=microsoftazure&logoColor=white) ![Datadog](https://img.shields.io/badge/datadog-%23632CA6.svg?style=for-the-badge&logo=datadog&logoColor=white) ![Google Cloud](https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white) ![Render](https://img.shields.io/badge/Render-%46E3B7.svg?style=for-the-badge&logo=render&logoColor=white) ![Angular](https://img.shields.io/badge/angular-%23DD0031.svg?style=for-the-badge&logo=angular&logoColor=white) ![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-000?style=for-the-badge&logo=apachekafka) ![Bootstrap](https://img.shields.io/badge/bootstrap-%238511FA.svg?style=for-the-badge&logo=bootstrap&logoColor=white) ![EJS](https://img.shields.io/badge/ejs-%23B4CA65.svg?style=for-the-badge&logo=ejs&logoColor=black) ![Elasticsearch](https://img.shields.io/badge/elasticsearch-%230377CC.svg?style=for-the-badge&logo=elasticsearch&logoColor=white) ![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white) ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB) ![Insomnia](https://img.shields.io/badge/Insomnia-black?style=for-the-badge&logo=insomnia&logoColor=5849BE) ![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens) ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Nodemon](https://img.shields.io/badge/NODEMON-%23323330.svg?style=for-the-badge&logo=nodemon&logoColor=%BBDEAD) ![OpenCV](https://img.shields.io/badge/opencv-%23white.svg?style=for-the-badge&logo=opencv&logoColor=white) ![RabbitMQ](https://img.shields.io/badge/rabbitmq-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![Spring](https://img.shields.io/badge/spring-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![Three js](https://img.shields.io/badge/threejs-black?style=for-the-badge&logo=three.js&logoColor=white) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![Apache Tomcat](https://img.shields.io/badge/apache%20tomcat-%23F8DC75.svg?style=for-the-badge&logo=apache-tomcat&logoColor=black) ![Nginx](https://img.shields.io/badge/nginx-%23009639.svg?style=for-the-badge&logo=nginx&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white) ![Redis](https://img.shields.io/badge/redis-%23DD0031.svg?style=for-the-badge&logo=redis&logoColor=white) ![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=for-the-badge&logo=Hibernate&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=for-the-badge&logo=Matplotlib&logoColor=black) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=for-the-badge&logo=TensorFlow&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![Bitbucket](https://img.shields.io/badge/bitbucket-%230047B3.svg?style=for-the-badge&logo=bitbucket&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white) ![ElasticSearch](https://img.shields.io/badge/-ElasticSearch-005571?style=for-the-badge&logo=elasticsearch) ![Jira](https://img.shields.io/badge/jira-%230A0FFF.svg?style=for-the-badge&logo=jira&logoColor=white) ![Notion](https://img.shields.io/badge/Notion-%23000000.svg?style=for-the-badge&logo=notion&logoColor=white) ![Kubernetes](https://img.shields.io/badge/kubernetes-%23326ce5.svg?style=for-the-badge&logo=kubernetes&logoColor=white) ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.shion.dev/api?username=RisheekShukla&theme=dark&hide_border=false&include_all_commits=true&count_private=true)<br/>
-![](https://streak-stats.demolab.com/?user=RisheekShukla&theme=dark&hide_border=false)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=RisheekShukla&theme=dark&hide_border=false&include_all_commits=true&count_private=true&layout=compact)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&duration=3000&pause=1000&color=FF465B&center=true&vCenter=true&width=650&lines=SYSTEM+ONLINE;Human+by+design.+Machine+by+upgrade.;AI+Engineer;Engineering+intelligence+beyond+the+demo.)](https://git.io/typing-svg)
 
-## 🏆 GitHub Trophies
-![](https://github-profile-trophy.vercel.app/?username=RisheekShukla&theme=radical&no-frame=false&no-bg=true&margin-w=4)
+![Status](https://img.shields.io/badge/SYSTEM-ONLINE-FF465B?style=flat-square&labelColor=161B22)
+![Location](https://img.shields.io/badge/LOCATION-PUNE-30363D?style=flat-square&labelColor=161B22)
 
-![Chill Bros](https://mir-s3-cdn-cf.behance.net/project_modules/source/81bb4b165684019.640b6038d133e.gif)
+<a href="https://portfolio-risheek.vercel.app/">Portfolio</a> ·
+<a href="https://linkedin.com/in/risheek-shukla-50938a247">LinkedIn</a> ·
+<a href="https://portfolio-risheek.vercel.app/resume.pdf">Resume</a> ·
+<a href="mailto:14tambit@gmail.com">Contact</a>
+
+</div>
+
 ---
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical)
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+## ▸ SYSTEM PROFILE
+
+```yaml
+identity:
+  name: Risheek Shukla
+  designation: AI Engineer
+  affiliation: Arina AI
+  origin: Indore, India
+  base: Pune, India
+
+operating_mode:
+  primary: Artificial Intelligence
+  secondary: Backend Engineering
+  mindset: Engineering over hype
+
+status: ONLINE
+```
+
+I'm a software engineer working at the intersection of Artificial Intelligence, backend architecture and distributed systems.
+
+I enjoy understanding systems beneath their abstractions, identifying their limitations, and engineering solutions that survive real-world conditions.
+
+> Intelligence is useful. Reliable intelligence is engineering.
+
+## ▸ LIVE SYSTEM INTELLIGENCE
+
+<div align="center">
+
+<img src="assets/profile-telemetry.svg" width="100%" alt="Daily system diagnostics, repository radar and recent public GitHub activity"/>
+
+<sub>Automatically synchronized from public GitHub activity.</sub>
+
+</div>
+
+## ▸ ENGINEERING PHILOSOPHY
+
+```mermaid
+flowchart LR
+    A[Problem] --> B[System Design]
+    B --> C[Implementation]
+    C --> D[Evaluation]
+    D --> E[Production]
+    E --> F[Observability]
+    F --> B
+
+    classDef normal fill:#161B22,stroke:#484F58,color:#E6EDF3
+    classDef accent fill:#161B22,stroke:#FF465B,color:#FF465B,stroke-width:2px
+
+    class A,B,C,E,F normal
+    class D accent
+```
+
+<div align="center">
+
+**Design deliberately. Evaluate continuously. Improve systematically.**
+
+</div>
+
+## ▸ ACTIVE PROTOCOLS
+
+| Domain | Current Focus |
+|:--|:--|
+| Intelligence | LLM-powered applications and agentic workflows |
+| Retrieval | RAG, embeddings and semantic search |
+| Evaluation | Retrieval quality, accuracy and system behavior |
+| Infrastructure | Model serving, concurrency and scalability |
+| Architecture | Distributed systems and production reliability |
+
+## ▸ ENGINEERING ARSENAL
+
+### Artificial Intelligence
+
+![Python](https://img.shields.io/badge/Python-161B22?style=for-the-badge&logo=python&logoColor=FF465B)
+![FastAPI](https://img.shields.io/badge/FastAPI-161B22?style=for-the-badge&logo=fastapi&logoColor=FF465B)
+![RAG](https://img.shields.io/badge/RAG-161B22?style=for-the-badge)
+![LLMs](https://img.shields.io/badge/LLMs-161B22?style=for-the-badge)
+![NumPy](https://img.shields.io/badge/NumPy-161B22?style=for-the-badge&logo=numpy&logoColor=FF465B)
+![Pandas](https://img.shields.io/badge/Pandas-161B22?style=for-the-badge&logo=pandas&logoColor=FF465B)
+
+### Backend & Distributed Systems
+
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-161B22?style=for-the-badge&logo=postgresql&logoColor=FF465B)
+![Redis](https://img.shields.io/badge/Redis-161B22?style=for-the-badge&logo=redis&logoColor=FF465B)
+![Kafka](https://img.shields.io/badge/Kafka-161B22?style=for-the-badge&logo=apachekafka&logoColor=FF465B)
+![gRPC](https://img.shields.io/badge/gRPC-161B22?style=for-the-badge)
+![Java](https://img.shields.io/badge/Java-161B22?style=for-the-badge&logo=openjdk&logoColor=FF465B)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-161B22?style=for-the-badge&logo=springboot&logoColor=FF465B)
+
+### Infrastructure & Engineering
+
+![Docker](https://img.shields.io/badge/Docker-161B22?style=for-the-badge&logo=docker&logoColor=FF465B)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-161B22?style=for-the-badge&logo=kubernetes&logoColor=FF465B)
+![Git](https://img.shields.io/badge/Git-161B22?style=for-the-badge&logo=git&logoColor=FF465B)
+![Nginx](https://img.shields.io/badge/Nginx-161B22?style=for-the-badge&logo=nginx&logoColor=FF465B)
+![AWS](https://img.shields.io/badge/AWS-161B22?style=for-the-badge)
+![CI/CD](https://img.shields.io/badge/CI%2FCD-161B22?style=for-the-badge)
+
+<details>
+<summary><b>▸ Access extended technology archive</b></summary>
+
+<br/>
+
+| Category | Technologies |
+|:--|:--|
+| Languages | C, C++, JavaScript, TypeScript, Solidity |
+| Frontend | React, Angular, Next.js, TailwindCSS, Three.js |
+| Backend | Node.js, Express.js, Hibernate, RabbitMQ |
+| Databases | MongoDB, MySQL, Elasticsearch |
+| Cloud | Azure, Google Cloud, Vercel, Render |
+| ML & Data | TensorFlow, scikit-learn, OpenCV, Matplotlib |
+| Tooling | Postman, Insomnia, Datadog, Jira, Bitbucket |
+
+</details>
+
+---
+
+## ▸ PERFORMANCE METRICS
+
+<div align="center">
+
+<img src="https://github-readme-stats.shion.dev/api?username=RisheekShukla&theme=dark&show_icons=true&include_all_commits=true&count_private=true&title_color=FF465B&icon_color=FF465B&bg_color=0D1117&border_color=30363D" alt="GitHub statistics" />
+
+<br/>
+
+<img src="https://streak-stats.demolab.com/?user=RisheekShukla&theme=dark&ring=FF465B&fire=FF465B&currStreakLabel=FF465B&background=0D1117&border=30363D" alt="Contribution streak" />
+
+<br/>
+
+<img src="https://github-readme-stats.shion.dev/api/top-langs/?username=RisheekShukla&theme=dark&layout=compact&title_color=FF465B&bg_color=0D1117&border_color=30363D" alt="Language statistics" />
+
+</div>
+
+### ▸ ACTIVITY MONITOR
+
+[![Contribution Activity](https://github-readme-activity-graph.vercel.app/graph?username=RisheekShukla&bg_color=0D1117&color=C9D1D9&line=FF465B&point=FFFFFF&area=true&area_color=FF465B&hide_border=true&custom_title=Contribution%20Activity)](https://github.com/RisheekShukla)
+
+### ▸ ACHIEVEMENTS
+
+<div align="center">
+
+<img src="https://github-profile-trophy.vercel.app/?username=RisheekShukla&theme=radical&no-frame=false&no-bg=true&margin-w=4" alt="GitHub trophies"/>
+
+</div>
+
+---
+
+## ▸ OFFLINE MODE
+
+<div align="center">
+
+<img src="https://mir-s3-cdn-cf.behance.net/project_modules/source/81bb4b165684019.640b6038d133e.gif" alt="Chill Bros" />
+
+<br/><br/>
+
+<img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical" alt="Random developer quote" />
+
+<br/><br/>
+
+`// Still human. Still learning. Still shipping.`
+
+<br/>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,100:FF465B&height=100&section=footer" width="100%" />
+
+</div>
