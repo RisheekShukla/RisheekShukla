@@ -21,53 +21,169 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Generate telemetry
+      - name: Generate profile graphics
         run: |
           python3 <<'PY'
-          import collections
+          import collections as co
           import datetime as dt
           import html
           import json
           import math
           import os
-          import pathlib
+          from pathlib import Path
           import urllib.request
 
           owner = os.environ["GITHUB_REPOSITORY_OWNER"]
           now = dt.datetime.now(dt.timezone.utc)
+          out = Path("assets")
+          out.mkdir(exist_ok=True)
 
           def api(path):
-              request = urllib.request.Request(
+              req = urllib.request.Request(
                   "https://api.github.com" + path,
                   headers={
                       "Accept": "application/vnd.github+json",
-                      "User-Agent": "github-profile-telemetry"
+                      "User-Agent": "profile-telemetry"
                   }
               )
-              with urllib.request.urlopen(request, timeout=20) as response:
+              with urllib.request.urlopen(req, timeout=25) as response:
                   return json.load(response)
 
-          def stamp(value):
+          def parse_date(value):
               return dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
 
-          def clipped(value, limit):
+          def short(value, length):
               value = str(value)
-              return value if len(value) <= limit else value[:limit-1] + "…"
+              return value if len(value) <= length else value[:length-1] + "…"
+
+          def svg(height):
+              return [
+                  f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{height}" viewBox="0 0 900 {height}">',
+                  f'<rect x="1" y="1" width="898" height="{height-2}" rx="12" fill="#0d1117" stroke="#30363d"/>'
+              ]
+
+          def text(s, x, y, label, size=14, color="#c9d1d9",
+                   bold=False, anchor="start"):
+              s.append(
+                  f'<text x="{x}" y="{y}" font-family="monospace" '
+                  f'font-size="{size}" fill="{color}" '
+                  f'font-weight="{700 if bold else 400}" '
+                  f'text-anchor="{anchor}">{html.escape(str(label))}</text>'
+              )
+
+          def save(name, s):
+              (out/name).write_text(
+                  "\n".join(s + ["</svg>"]),
+                  encoding="utf-8"
+              )
+
+          # --------------------------------------------------
+          # CYBERPUNK BANNER
+          # --------------------------------------------------
+
+          s = svg(230)
+
+          s += [
+              '<defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" stroke="#273240" stroke-opacity=".45" fill="none"/></pattern><radialGradient id="glow"><stop stop-color="#ff465b" stop-opacity=".18"/><stop offset="1" stop-color="#ff465b" stop-opacity="0"/></radialGradient></defs>',
+              '<rect x="2" y="2" width="896" height="226" rx="11" fill="url(#grid)"/>',
+              '<circle cx="755" cy="115" r="155" fill="url(#glow)"/>',
+              '<path d="M1 30H30V1 M870 229V200H899" fill="none" stroke="#ff465b" stroke-width="2"/>',
+              '<path d="M30 199H370L390 180H500" fill="none" stroke="#ff465b" stroke-width="2"/>',
+              '<path d="M670 17H818L880 79V151L818 213H670L608 151V79Z" fill="none" stroke="#455266" stroke-dasharray="4 6"/>'
+          ]
+
+          for r in [24, 47, 72, 95]:
+              s.append(
+                  f'<circle cx="744" cy="115" r="{r}" '
+                  'fill="none" stroke="#384454"/>'
+              )
+
+          s += [
+              '<path d="M642 115H846M744 13V217" stroke="#384454" stroke-dasharray="4 5"/>',
+              '<path d="M744 115L806 44" stroke="#ff465b" stroke-width="2"/>',
+              '<circle cx="744" cy="115" r="5" fill="#ff465b"/>',
+              '<circle cx="806" cy="44" r="5" fill="#ff465b"/>',
+              '<path d="M675 54L705 72M787 155L821 184" stroke="#ff465b" stroke-width="2"/>'
+          ]
+
+          text(s, 31, 37, "RISHEEK SHUKLA / AI ENGINEER",
+               15, "#ff465b", True)
+          text(s, 29, 96, "HUMAN BY DESIGN.",
+               40, "#f0f6fc", True)
+          text(s, 29, 143, "MACHINE BY UPGRADE.",
+               40, "#f0f6fc", True)
+          text(s, 31, 174,
+               "Intelligence is useful. Reliability is engineering.",
+               16, "#9daec0")
+
+          save("profile-banner.svg", s)
+
+          # --------------------------------------------------
+          # ENGINEERING PHILOSOPHY
+          # --------------------------------------------------
+
+          s = svg(150)
+
+          nodes = [
+              "PROBLEM", "DESIGN", "BUILD",
+              "EVALUATE", "SHIP", "OBSERVE"
+          ]
+
+          for i, label in enumerate(nodes):
+              x = 24 + i*142
+              color = "#ff465b" if label == "EVALUATE" else "#475569"
+
+              s.append(
+                  f'<rect x="{x}" y="24" width="124" height="54" '
+                  f'rx="7" fill="#161b22" stroke="{color}"/>'
+              )
+
+              text(
+                  s, x+62, 56, label, 14,
+                  "#ff465b" if label == "EVALUATE" else "#e6edf3",
+                  True, "middle"
+              )
+
+              if i != 5:
+                  s.append(
+                      f'<path d="M{x+124} 51H{x+142} '
+                      'l-5 -4m5 4l-5 4" stroke="#8594a8" fill="none"/>'
+                  )
+
+          s.append(
+              '<path d="M796 78V107H228V78l-4 6m4-6l4 6" '
+              'fill="none" stroke="#ff465b"/>'
+          )
+
+          text(
+              s, 450, 132,
+              "OBSERVABILITY FEEDS THE NEXT DESIGN ITERATION",
+              12, "#8b949e", anchor="middle"
+          )
+
+          save("engineering-loop.svg", s)
+
+          # --------------------------------------------------
+          # FETCH PUBLIC GITHUB DATA
+          # --------------------------------------------------
 
           repos = api(
               f"/users/{owner}/repos?type=owner"
               "&sort=pushed&direction=desc&per_page=100"
           )
-          events = api(f"/users/{owner}/events/public?per_page=100")
+
+          events = api(
+              f"/users/{owner}/events/public?per_page=100"
+          )
 
           repos = [
               r for r in repos
               if not r["fork"]
               and r["name"].lower() != owner.lower()
           ]
+
           repos.sort(
               key=lambda r: r["pushed_at"] or "",
               reverse=True
@@ -78,13 +194,10 @@ jobs:
               if e["repo"]["name"].lower()
               != f"{owner}/{owner}".lower()
           ]
+
           events.sort(
               key=lambda e: e["created_at"],
               reverse=True
-          )
-
-          languages = collections.Counter(
-              r["language"] for r in repos if r["language"]
           )
 
           latest = (
@@ -92,74 +205,64 @@ jobs:
               if events else "No recent events"
           )
 
-          main_language = (
-              languages.most_common(1)[0][0]
-              if languages else "N/A"
+          active = sum(
+              bool(r["pushed_at"]) and
+              (now-parse_date(r["pushed_at"])).days < 30
+              for r in repos
           )
 
-          labels = {
-              "PushEvent": "PUSH",
-              "PullRequestEvent": "PULL REQUEST",
-              "IssuesEvent": "ISSUE",
-              "IssueCommentEvent": "COMMENT",
-              "CreateEvent": "CREATE",
-              "ReleaseEvent": "RELEASE",
-              "WatchEvent": "STAR",
-              "ForkEvent": "FORK"
-          }
+          # --------------------------------------------------
+          # TELEMETRY DASHBOARD
+          # --------------------------------------------------
 
-          s = [
-              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620">',
-              '<rect x="1" y="1" width="898" height="618" rx="14" fill="#0d1117" stroke="#30363d"/>',
-              '<path d="M1 50H899M1 188H899M1 398H899" stroke="#30363d"/>',
+          s = svg(870)
+
+          s.append(
+              '<path d="M1 50H899M1 240H899M1 465H899M1 650H899" '
+              'stroke="#30363d"/>'
+          )
+          s.append(
               '<circle cx="28" cy="25" r="5" fill="#ff465b"/>'
-          ]
+          )
 
-          def text(x, y, value, size=16,
-                   color="#c9d1d9", weight="normal",
-                   anchor="start"):
-              s.append(
-                  f'<text x="{x}" y="{y}" fill="{color}" '
-                  f'font-family="monospace" font-size="{size}" '
-                  f'font-weight="{weight}" text-anchor="{anchor}">'
-                  f'{html.escape(str(value))}</text>'
-              )
-
-          text(45, 30, "SYSTEM TELEMETRY", 18, "#ff465b", "bold")
+          text(s, 45, 30, "SYSTEM TELEMETRY", 17, "#ff465b", True)
           text(
-              874, 30,
+              s, 875, 30,
               now.strftime("SYNC %Y-%m-%d UTC"),
               12, "#8b949e", anchor="end"
           )
 
-          # System diagnostic cards
-          for x, title, value in [
-              (24, "PUBLIC PROJECTS INDEXED", str(len(repos))),
-              (313, "TOP REPO LANGUAGE", main_language),
-              (602, "LAST PUBLIC EVENT", latest)
-          ]:
+          values = [
+              ("INDEXED PUBLIC PROJECTS", len(repos)),
+              ("PRIMARY ENGINEERING LANGUAGE", "Python"),
+              ("LAST PUBLIC EVENT", latest),
+              ("REPOSITORY STARS", sum(r["stargazers_count"] for r in repos)),
+              ("REPOSITORY FORKS", sum(r["forks_count"] for r in repos)),
+              ("REPOS PUSHED IN 30 DAYS", active)
+          ]
+
+          for i, (label, value) in enumerate(values):
+              x = 24 + (i % 3)*289
+              y = 62 + (i//3)*84
+
               s.append(
-                  f'<rect x="{x}" y="72" width="274" height="94" '
+                  f'<rect x="{x}" y="{y}" width="274" height="75" '
                   'rx="7" fill="#161b22" stroke="#30363d"/>'
               )
-              text(x+14, 99, title, 12, "#8b949e")
-              text(
-                  x+14, 140, clipped(value, 18),
-                  23, "#f0f6fc", "bold"
-              )
+
+              text(s, x+12, y+23, label, 11, "#8b949e")
+              text(s, x+12, y+53, short(value, 18), 22, "#f0f6fc", True)
 
           # Repository radar
+
+          text(s, 24, 267, "REPOSITORY RADAR", 15, "#ff465b", True)
           text(
-              24, 218, "REPOSITORY RADAR",
-              15, "#ff465b", "bold"
-          )
-          text(
-              875, 218,
+              s, 875, 267,
               "NEARER CENTER = MORE RECENT PUSH",
               11, "#8b949e", anchor="end"
           )
 
-          cx, cy = 235, 307
+          cx, cy = 235, 354
 
           for r in [22, 44, 66, 88]:
               s.append(
@@ -175,103 +278,129 @@ jobs:
 
           for i, repo in enumerate(repos[:6]):
               age = (
-                  max(0, (now - stamp(repo["pushed_at"])).days)
+                  max(0, (now-parse_date(repo["pushed_at"])).days)
                   if repo["pushed_at"] else 365
               )
 
-              radius = 20 + 68 * math.sqrt(min(age, 365) / 365)
-              angle = 2 * math.pi * i / 6 - math.pi / 2
+              radius = 20 + 68*math.sqrt(min(age, 365)/365)
+              angle = 2*math.pi*i/6-math.pi/2
 
-              x = round(cx + radius * math.cos(angle), 1)
-              y = round(cy + radius * math.sin(angle), 1)
+              x = round(cx+radius*math.cos(angle), 1)
+              y = round(cy+radius*math.sin(angle), 1)
 
               s.append(
                   f'<circle cx="{x}" cy="{y}" r="10" '
                   'fill="#ff465b" stroke="#0d1117" stroke-width="2"/>'
               )
 
-              text(
-                  x, y+4, i+1, 12,
-                  "#ffffff", "bold", "middle"
-              )
+              text(s, x, y+4, i+1, 12, "#fff", True, "middle")
 
-              row = 246 + i * 24
+              row = 293+i*25
 
-              text(395, row, i+1, 13, "#ff465b", "bold")
-              text(418, row, clipped(repo["name"], 39), 13)
+              text(s, 395, row, i+1, 13, "#ff465b", True)
+              text(s, 418, row, short(repo["name"], 39), 13)
+
               text(
-                  875, row,
-                  repo["pushed_at"][:10]
-                  if repo["pushed_at"] else "Unknown",
+                  s, 875, row,
+                  repo["pushed_at"][:10] if repo["pushed_at"] else "Unknown",
                   12, "#8b949e", anchor="end"
               )
 
           if not repos:
               text(
-                  395, 284, "No eligible public repositories",
-                  14, "#8b949e"
+                  s, 395, 330,
+                  "No eligible public repositories", 14, "#8b949e"
               )
 
           # Recent public activity
+
           text(
-              24, 429, "RECENT PUBLIC ACTIVITY",
-              15, "#ff465b", "bold"
+              s, 24, 494, "RECENT PUBLIC ACTIVITY",
+              15, "#ff465b", True
           )
 
           for i, event in enumerate(events[:5]):
-              y = 459 + i * 27
+              y = 526+i*26
+              kind = event["type"].replace("Event", "").upper()
 
-              kind = labels.get(
-                  event["type"],
-                  event["type"].replace("Event", "").upper()
-              )
-
-              text(
-                  24, y, event["created_at"][:10],
-                  12, "#8b949e"
-              )
-              text(
-                  140, y, clipped(kind, 19),
-                  13, "#ff465b"
-              )
-              text(
-                  325, y,
-                  clipped(event["repo"]["name"], 61),
-                  13
-              )
+              text(s, 24, y, event["created_at"][:10], 12, "#8b949e")
+              text(s, 140, y, short(kind, 19), 13, "#ff465b")
+              text(s, 325, y, short(event["repo"]["name"], 61), 13)
 
           if not events:
               text(
-                  24, 470,
+                  s, 24, 530,
                   "No recent public activity returned by GitHub.",
                   14, "#8b949e"
               )
 
+          # Native 30-day public activity graph
+
           text(
-              24, 602,
-              "PUBLIC REPOS ONLY / PROFILE REPO EXCLUDED / DAILY SNAPSHOT",
-              11, "#8b949e"
+              s, 24, 680, "PUBLIC ACTIVITY / LAST 30 DAYS",
+              15, "#ff465b", True
           )
 
-          s.append("</svg>")
+          counts = co.Counter(e["created_at"][:10] for e in events)
 
-          output = pathlib.Path("assets/profile-telemetry.svg")
-          output.parent.mkdir(parents=True, exist_ok=True)
-          output.write_text("\n".join(s), encoding="utf-8")
+          dates = [
+              (now.date()-dt.timedelta(days=i)).isoformat()
+              for i in range(29, -1, -1)
+          ]
 
-          print("System telemetry generated successfully.")
+          vals = [counts[d] for d in dates]
+          maximum = max(max(vals), 1)
+
+          text(
+              s, 875, 680, f"{sum(vals)} RECORDED EVENTS",
+              12, "#8b949e", anchor="end"
+          )
+
+          s.append('<path d="M25 808H875" stroke="#30363d"/>')
+
+          for i, v in enumerate(vals):
+              x = 25+i*28.3
+              h = 100*v/maximum
+
+              if v:
+                  s.append(
+                      f'<rect x="{x:.1f}" y="{808-h:.1f}" '
+                      f'width="18" height="{h:.1f}" rx="2" '
+                      f'fill="#ff465b"><title>{dates[i]}: {v} events'
+                      '</title></rect>'
+                  )
+              else:
+                  s.append(
+                      f'<rect x="{x:.1f}" y="806" '
+                      'width="18" height="2" fill="#30363d"/>'
+                  )
+
+          text(s, 25, 829, dates[0], 11, "#8b949e")
+          text(s, 875, 829, dates[-1], 11, "#8b949e", anchor="end")
+
+          text(
+              s, 24, 852,
+              "UP TO 100 REPOS / LATEST 100 PUBLIC EVENTS / PROFILE REPO EXCLUDED",
+              10, "#8b949e"
+          )
+
+          save("profile-telemetry.svg", s)
+
+          print("All profile graphics generated successfully.")
           PY
 
-      - name: Commit telemetry
+      - name: Commit generated graphics
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          git add assets/profile-banner.svg
           git add assets/profile-telemetry.svg
+          git add assets/engineering-loop.svg
 
           if git diff --cached --quiet; then
-            echo "No changes to commit."
+            echo "No changes."
           else
-            git commit -m "chore: synchronize system telemetry"
+            git commit -m "chore: synchronize profile graphics"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
