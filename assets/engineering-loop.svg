@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="150" viewBox="0 0 900 150">
+<rect x="1" y="1" width="898" height="148" rx="12" fill="#0d1117" stroke="#30363d"/>
+<rect x="24" y="24" width="124" height="54" rx="7" fill="#161b22" stroke="#475569"/>
+<text x="86" y="56" font-family="monospace" font-size="14" fill="#e6edf3" font-weight="700" text-anchor="middle">PROBLEM</text>
+<path d="M148 51H166 l-5 -4m5 4l-5 4" stroke="#8594a8" fill="none"/>
+<rect x="166" y="24" width="124" height="54" rx="7" fill="#161b22" stroke="#475569"/>
+<text x="228" y="56" font-family="monospace" font-size="14" fill="#e6edf3" font-weight="700" text-anchor="middle">DESIGN</text>
+<path d="M290 51H308 l-5 -4m5 4l-5 4" stroke="#8594a8" fill="none"/>
+<rect x="308" y="24" width="124" height="54" rx="7" fill="#161b22" stroke="#475569"/>
+<text x="370" y="56" font-family="monospace" font-size="14" fill="#e6edf3" font-weight="700" text-anchor="middle">BUILD</text>
+<path d="M432 51H450 l-5 -4m5 4l-5 4" stroke="#8594a8" fill="none"/>
+<rect x="450" y="24" width="124" height="54" rx="7" fill="#161b22" stroke="#ff465b"/>
+<text x="512" y="56" font-family="monospace" font-size="14" fill="#ff465b" font-weight="700" text-anchor="middle">EVALUATE</text>
+<path d="M574 51H592 l-5 -4m5 4l-5 4" stroke="#8594a8" fill="none"/>
+<rect x="592" y="24" width="124" height="54" rx="7" fill="#161b22" stroke="#475569"/>
+<text x="654" y="56" font-family="monospace" font-size="14" fill="#e6edf3" font-weight="700" text-anchor="middle">SHIP</text>
+<path d="M716 51H734 l-5 -4m5 4l-5 4" stroke="#8594a8" fill="none"/>
+<rect x="734" y="24" width="124" height="54" rx="7" fill="#161b22" stroke="#475569"/>
+<text x="796" y="56" font-family="monospace" font-size="14" fill="#e6edf3" font-weight="700" text-anchor="middle">OBSERVE</text>
+<path d="M796 78V107H228V78l-4 6m4-6l4 6" fill="none" stroke="#ff465b"/>
+<text x="450" y="132" font-family="monospace" font-size="12" fill="#8b949e" font-weight="400" text-anchor="middle">OBSERVABILITY FEEDS THE NEXT DESIGN ITERATION</text>
+</svg>

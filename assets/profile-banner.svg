@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="230" viewBox="0 0 900 230">
+<rect x="1" y="1" width="898" height="228" rx="12" fill="#0d1117" stroke="#30363d"/>
+<defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" stroke="#273240" stroke-opacity=".45" fill="none"/></pattern><radialGradient id="glow"><stop stop-color="#ff465b" stop-opacity=".18"/><stop offset="1" stop-color="#ff465b" stop-opacity="0"/></radialGradient></defs>
+<rect x="2" y="2" width="896" height="226" rx="11" fill="url(#grid)"/>
+<circle cx="755" cy="115" r="155" fill="url(#glow)"/>
+<path d="M1 30H30V1 M870 229V200H899" fill="none" stroke="#ff465b" stroke-width="2"/>
+<path d="M30 199H370L390 180H500" fill="none" stroke="#ff465b" stroke-width="2"/>
+<path d="M670 17H818L880 79V151L818 213H670L608 151V79Z" fill="none" stroke="#455266" stroke-dasharray="4 6"/>
+<circle cx="744" cy="115" r="24" fill="none" stroke="#384454"/>
+<circle cx="744" cy="115" r="47" fill="none" stroke="#384454"/>
+<circle cx="744" cy="115" r="72" fill="none" stroke="#384454"/>
+<circle cx="744" cy="115" r="95" fill="none" stroke="#384454"/>
+<path d="M642 115H846M744 13V217" stroke="#384454" stroke-dasharray="4 5"/>
+<path d="M744 115L806 44" stroke="#ff465b" stroke-width="2"/>
+<circle cx="744" cy="115" r="5" fill="#ff465b"/>
+<circle cx="806" cy="44" r="5" fill="#ff465b"/>
+<path d="M675 54L705 72M787 155L821 184" stroke="#ff465b" stroke-width="2"/>
+<text x="31" y="37" font-family="monospace" font-size="15" fill="#ff465b" font-weight="700" text-anchor="start">RISHEEK SHUKLA / AI ENGINEER</text>
+<text x="29" y="96" font-family="monospace" font-size="40" fill="#f0f6fc" font-weight="700" text-anchor="start">HUMAN BY DESIGN.</text>
+<text x="29" y="143" font-family="monospace" font-size="40" fill="#f0f6fc" font-weight="700" text-anchor="start">MACHINE BY UPGRADE.</text>
+<text x="31" y="174" font-family="monospace" font-size="16" fill="#9daec0" font-weight="400" text-anchor="start">Intelligence is useful. Reliability is engineering.</text>
+</svg>
